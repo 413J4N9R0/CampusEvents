@@ -1,5 +1,6 @@
 using CampusEvents.Data;
 using Microsoft.EntityFrameworkCore;
+using CampusEvents.Models;
 
 // Services registration
 
@@ -45,6 +46,9 @@ if (app.Environment.IsDevelopment())
     var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     var timeProvider = scope.ServiceProvider.GetRequiredService<TimeProvider>();
     await DbInitializer.SeedAsync(context, timeProvider);
+  
 }
 
 app.Run();
+
+public partial class Program { }
