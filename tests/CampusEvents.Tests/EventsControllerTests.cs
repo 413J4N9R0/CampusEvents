@@ -62,7 +62,7 @@ public class EventsControllerTests
         var controller = new EventsController(
             NullLogger<EventsController>.Instance,
             context,
-            clock)
+            clock, null!)
         {
             ControllerContext = new ControllerContext
             {
