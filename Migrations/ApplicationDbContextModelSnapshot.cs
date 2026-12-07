@@ -101,9 +101,14 @@ namespace CampusEvents.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .UseCollation("SQL_Latin1_General_CP1_CI_AS");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Categories");
                 });
@@ -178,9 +183,6 @@ namespace CampusEvents.Migrations
                     b.Property<int>("EventId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("RegistrationId")
-                        .HasColumnType("int");
-
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
@@ -188,8 +190,6 @@ namespace CampusEvents.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("EventId");
-
-                    b.HasIndex("RegistrationId");
 
                     b.HasIndex("UserId", "EventId")
                         .IsUnique();
@@ -357,10 +357,6 @@ namespace CampusEvents.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("CampusEvents.Models.Registration", null)
-                        .WithMany("Registrations")
-                        .HasForeignKey("RegistrationId");
-
                     b.HasOne("CampusEvents.Models.ApplicationUser", "User")
                         .WithMany("Registrations")
                         .HasForeignKey("UserId")
@@ -436,11 +432,6 @@ namespace CampusEvents.Migrations
                 });
 
             modelBuilder.Entity("CampusEvents.Models.Event", b =>
-                {
-                    b.Navigation("Registrations");
-                });
-
-            modelBuilder.Entity("CampusEvents.Models.Registration", b =>
                 {
                     b.Navigation("Registrations");
                 });

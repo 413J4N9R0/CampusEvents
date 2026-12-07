@@ -8,8 +8,6 @@ public class Registration
 
     public ApplicationUser User { get; set; } = null!;
 
-    public ICollection<Registration> Registrations { get; set; } = new List<Registration>();
-
     public int EventId { get; set; }
 
     public Event Event { get; set; } = null!;
