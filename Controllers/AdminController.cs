@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using CampusEvents.Services;
 
 namespace CampusEvents.Controllers;
 
@@ -16,12 +17,18 @@ public class AdminController : Controller
     private static readonly int[] AllowedPageSizes = { 10, 25, 50 };
     private readonly ApplicationDbContext _context;
     private readonly TimeProvider _timeProvider;
+    private readonly ILogger<AdminController> _logger;
 
-    public AdminController(ApplicationDbContext context, TimeProvider timeProvider)
+    public AdminController(
+    ApplicationDbContext context,
+    TimeProvider timeProvider,
+    ILogger<AdminController> logger)
     {
         _context = context;
         _timeProvider = timeProvider;
+        _logger = logger;
     }
+
 
     [HttpGet]
     public IActionResult Index() => View();
@@ -97,24 +104,49 @@ public class AdminController : Controller
 
         var returnRoute = new { page = returnPage, pageSize = returnPageSize };
 
-        var eventItem = await _context.Events.FirstOrDefaultAsync(item => item.Id == id);
+        await using var transaction =
+            await _context.Database.BeginTransactionAsync();
 
-        if (eventItem is null) return NotFound();
+        var eventItem = await EventWriteLock.LoadAsync(_context, id);
+
+        if (eventItem is null)
+        {
+            await transaction.RollbackAsync();
+            return NotFound();
+        }
 
         if (eventItem.Status != EventStatus.Published)
         {
+            await transaction.RollbackAsync();
+
             TempData["ErrorMessage"] = "Only a Published Event can be cancelled.";
+
             return RedirectToAction(nameof(Events), returnRoute);
         }
 
         if (eventItem.StartDateTime <= _timeProvider.GetLocalNow().DateTime)
         {
+            await transaction.RollbackAsync();
+
             TempData["ErrorMessage"] = "A Published Event can be cancelled only before it starts.";
+
             return RedirectToAction(nameof(Events), returnRoute);
         }
 
         eventItem.Status = EventStatus.Cancelled;
+
         await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
+
+        _logger.LogInformation(
+    "Security action {Action} by {ActorId} on {TargetType}/{TargetId}: {Outcome}; trace {TraceId}; UTC {OccurredAtUtc}",
+    "AdministratorEventCancellation",
+    User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value,
+    "Event",
+    eventItem.Id,
+    "Succeeded",
+    HttpContext.TraceIdentifier,
+    _timeProvider.GetUtcNow());
 
         TempData["StatusMessage"] = $"{eventItem.Title} was cancelled by an Administrator.";
 

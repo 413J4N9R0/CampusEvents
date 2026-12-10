@@ -13,10 +13,16 @@ public class AdminUsersController : Controller
 {
     private readonly UserManager<ApplicationUser> _userManager;
 
-    public AdminUsersController(UserManager<ApplicationUser> userManager)
+    private readonly ILogger<AdminUsersController> _logger;
+
+    public AdminUsersController(
+    UserManager<ApplicationUser> userManager,
+    ILogger<AdminUsersController> logger)
     {
         _userManager = userManager;
+        _logger = logger;
     }
+
 
     [HttpGet]
     public async Task<IActionResult> Index()
@@ -65,6 +71,17 @@ public class AdminUsersController : Controller
             return RedirectToAction(nameof(Index));
         }
 
+        _logger.LogInformation(
+    "Security action {Action} by {ActorId} on {TargetType}/{TargetId}: {Outcome}; trace {TraceId}; UTC {OccurredAtUtc}",
+    "OrganizerGrant",
+    _userManager.GetUserId(User),
+    "User",
+    user.Id,
+    "Succeeded",
+    HttpContext.TraceIdentifier,
+    DateTimeOffset.UtcNow);
+
+
         TempData["StatusMessage"] = $"Organizer access was granted to {user.DisplayName}.";
 
         return RedirectToAction(nameof(Index));
@@ -96,6 +113,17 @@ public class AdminUsersController : Controller
 
             return RedirectToAction(nameof(Index));
         }
+
+        _logger.LogInformation(
+    "Security action {Action} by {ActorId} on {TargetType}/{TargetId}: {Outcome}; trace {TraceId}; UTC {OccurredAtUtc}",
+    "OrganizerRemoval",
+    _userManager.GetUserId(User),
+    "User",
+    user.Id,
+    "Succeeded",
+    HttpContext.TraceIdentifier,
+    DateTimeOffset.UtcNow);
+    
 
         TempData["StatusMessage"] = $"Organizer access was removed from {user.DisplayName}.";
 
