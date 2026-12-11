@@ -484,3 +484,85 @@ Status: PARTIAL.
 Status: PARTIAL.
 
 Formal performance measurements remain pending.
+
+## Final Release Handoff
+
+- Branch: lesson-09.
+- Build configuration: Release.
+- Identity security remediation: Applied.
+- CI result: Passed
+- Workflow URL: https://github.com/413J4N9R0/CampusEvents/actions/runs/48701394220/job/149701606355
+- Build commit SHA: 3a431a359fee9297f21fad29282ce6355325d16f
+- Release ZIP SHA-256: 8707CBF4E968D7D29BFF4F37265016B470DA49C86801FAAC4E96F3FEB37C334A
+- Tests passed: 84
+- Tests failed: 0
+- Total tests: 84
+- Production deployment: PENDING LESSON 10.
+- Release decision: NO-GO pending production verification.
+
+## Final SRS Traceability Matrix — Lesson 09
+
+### Verification Context
+
+- Environment: macOS, .NET 10, SQL Server 2022 Docker.
+- Branch: lesson-09.
+- Previous evidence: Lessons 01–08 traceability records.
+- Current evidence: Lesson 09 hardening, local regression, security review and CI Release handoff.
+- Production verification: Pending Lesson 10.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+|---|---|---|---|---|
+| UC-001, FR-SRH-001–009, AC-001 | EventsController, EventSearchViewModel, Index and Details | Local catalog, search, filtering and pagination reviewed | PARTIAL | Live deployment verification pending |
+| UC-002, FR-ACC-001–007, AC-002 | ASP.NET Core Identity, AccountController | Local registration, login, logout and rate-limiting checks | PARTIAL | Production authentication pending |
+| UC-005, FR-EVT-001–011, BR-EVT-001–010, AC-003 | Organizer event lifecycle | Local Create, Edit, Publish, Cancel and Draft Delete checks | PARTIAL | Deployed workflows pending |
+| UC-003, UC-004, FR-REG-001–008, AC-004 | RegistrationService, RegistrationsController | Registration, duplicate prevention and cancellation checks | PARTIAL | Live verification pending |
+| BR-REG-002–004, BR-EVT-009, BR-CAT-001–002, AC-005 | SQL constraints, EventWriteLock and EF migrations | Relational implementation and regression evidence | PARTIAL | Independent controlled contention verification pending |
+| UC-006, FR-REG-009–010, AC-006 | Organizer Registration oversight | Owner, foreign-owner and dual-role boundaries reviewed | PARTIAL | Production verification pending |
+| UC-007, UC-008, FR-ADM-001–007, AC-007 | Administrator modules | Local administration and role management checks | PARTIAL | Live administration pending |
+| NFR-REL-001, AC-008 | EF Core and SQL Server persistence | Local persistence verification | PARTIAL | Production persistence pending |
+| SRS §11, NFR-SEC-005, AC-009 | Error handler and controlled responses | Generic HTTP 500 response and validation reviewed | PARTIAL | Controlled Production exception test not executed |
+| AC-010 | tests/CampusEvents.Tests | Refer to recorded regression and CI results | PARTIAL | Confirm final test counts and commit evidence |
+| NFR-SEC-001 | Role and ownership authorization | Controller and local authorization review | PARTIAL | Additional negative HTTP tests pending |
+| NFR-SEC-002 | ASP.NET Core Identity | Authentication and dependency security review | PARTIAL | Production configuration pending |
+| NFR-SEC-003 | Anti-forgery validation | State-changing controller actions reviewed | PARTIAL | Complete missing-token tests pending |
+| NFR-SEC-004 | User secrets and protected configuration | Local repository and configuration review | PARTIAL | Production secret custody pending |
+| NFR-PER-001 | Browse and Details | Formal performance measurements not executed | PARTIAL | Approved dataset and timing evidence pending |
+| NFR-PER-002 | Database filtering and pagination | Query composition and page sizes reviewed | PARTIAL | Final performance evidence pending |
+| NFR-USA-001–004 | Navigation, validation and confirmation forms | Local usability review | PARTIAL | Deployed usability verification pending |
+| NFR-ACC-001–003 | Semantic Razor markup and keyboard navigation | Local accessibility review | PARTIAL | Additional verification pending |
+| NFR-REL-002–003 | Transactional registration and validation | Shared locking and regression review | PARTIAL | Controlled concurrency evidence pending |
+| NFR-COM-001–002 | Responsive Razor views and CSS | Chrome, Safari and viewport review | PARTIAL | Refer to recorded browser versions and dimensions |
+| AC-011 | Combined non-functional requirements | Lesson 09 hardening and quality review | PARTIAL | Outstanding quality checks remain |
+| AC-012 | CI Release artifact and deployment | Refer to final Release handoff record | PARTIAL | Production deployment pending Lesson 10 |
+| AC-013 | Root README.md | Deferred until final deployment | DEFERRED | Complete in Lesson 10 |
+
+### Outstanding Verification
+
+- Production deployment and live URL.
+- Production SQL runtime and migration identities.
+- Approved application time-zone policy.
+- Controlled unexpected-error verification.
+- Formal performance measurements.
+- Independent controlled concurrency verification.
+- Backup and recovery verification.
+- Final README and repository handoff.
+
+### Overall Status
+
+PARTIAL — Local implementation, hardening and regression activities have been performed. Final acceptance remains subject to outstanding verification and Lesson 10 deployment evidence.
+
+### Final Regression Test Results
+
+- Date: December 10, 2026.
+- Environment: macOS, .NET 10.0.202, SQL Server 2022 Docker.
+- Configuration: Release.
+- Total tests: 84.
+- Passed: 84.
+- Failed: 0.
+- Skipped: 0.
+- Duration: 310.6 seconds.
+- Warnings: 1 — Blame diagnostic collector; all tests completed successfully.
+- Initial execution: Interrupted due to suspected hang.
+- Diagnostic rerun: Completed successfully.
+- Result: PASSED.
+- AC-010: VERIFIED FOR LESSON SLICE.
