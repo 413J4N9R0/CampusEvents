@@ -364,3 +364,20 @@ physical database recovery and cloud verification remain
 pending.
 
 Status: PARTIAL.
+
+## Lesson 10 - Production Readiness Update
+
+| Control | Status |
+| --- | --- |
+| Azure hosting | VERIFIED |
+| OIDC authentication | VERIFIED |
+| CI/CD pipeline | VERIFIED |
+| Live functional workflows | VERIFIED |
+| Data persistence | VERIFIED |
+| Separate SQL runtime account | PARTIAL |
+| Production time-zone policy | PENDING |
+| Authentication key policy | PARTIAL |
+| Logging and retention | PARTIAL |
+| Formal performance testing | NOT EXECUTED |
+| Isolated database restore | NOT EXECUTED |
+| Administrator bootstrap approval | PENDING |

@@ -566,3 +566,68 @@ PARTIAL — Local implementation, hardening and regression activities have been 
 - Diagnostic rerun: Completed successfully.
 - Result: PASSED.
 - AC-010: VERIFIED FOR LESSON SLICE.
+
+## Lesson 10 - Deployment and Final Acceptance
+
+Date: December 11, 2026
+
+| Verification | Observed result | Status |
+| --- | --- | --- |
+| Local regression tests | 84 passed, 0 failed, 0 skipped | VERIFIED |
+| Azure App Service | Windows F1, .NET 10 | VERIFIED |
+| Azure SQL Database | Basic tier | VERIFIED |
+| Database migrations | Applied to Azure SQL | VERIFIED |
+| SQL runtime identity | Separate read/write account | PARTIAL |
+| Manual deployment | Public Events catalog accessible | VERIFIED |
+| OIDC configuration | Managed identity with app-scoped Website Contributor | PARTIAL |
+| Continuous Integration | Final workflow execution pending | PENDING |
+| Continuous Deployment | Automated deployment pending | PENDING |
+| Production Administrator | Live verification pending | PENDING |
+| Production time policy | Final configuration pending | PENDING |
+| UC-001 through UC-008 | Final live acceptance pending | PARTIAL |
+| Production persistence | Restart verification pending | PENDING |
+| README.MD | Installation and deployment instructions prepared | PARTIAL |
+
+## Lesson 10 - Final Deployment and Acceptance
+
+Date: December 11, 2026
+Environment: Azure App Service and Azure SQL Database
+Deployment approach: Hybrid
+
+Deployment commit: 786f6afbcd6b9002ab97cfc9b90bbc563f468923
+Workflow URL: [WORKFLOW URL](https://github.com/413J4N9R0/CampusEvents/actions/runs/48840462012)
+Release SHA-256: 99471C82B07EE643AEAF395BA6ED15880FD26D3608F69AB405049F9DCA3B926D
+Live URL: [AZURE URL](https://cems-413j4n9r0-asd0bxbte0grf0hy.chilecentral-01.azurewebsites.net/)
+
+| Requirement | Verification | Status |
+| --- | --- | --- |
+| UC-001 | Public catalog, search, filters and paging | VERIFIED |
+| UC-002 | Account registration, login and logout | VERIFIED |
+| UC-003 | Participant event registration | VERIFIED |
+| UC-004 | Registration cancellation | VERIFIED |
+| UC-005 | Organizer event management | VERIFIED |
+| UC-006 | Registration roster and ownership restrictions | VERIFIED |
+| UC-007 | Administrator role and category management | VERIFIED |
+| UC-008 | Administrator event management | VERIFIED |
+| AC-008 | Data persisted after Azure restart | VERIFIED |
+| AC-010 | Automated regression tests and successful CI | VERIFIED |
+| AC-012 | Azure deployment and live use cases | PARTIAL |
+| AC-013 | README and setup documentation | PARTIAL |
+| CI | Successful build and automated tests | VERIFIED |
+| CD | Successful OIDC deployment to Azure | VERIFIED |
+
+Outstanding verification:
+
+- Production time-zone policy.
+- Runtime SQL privilege boundary.
+- Production logging and authentication key policy.
+- Formal performance measurements.
+- Isolated database recovery rehearsal.
+- Instructor approval of SQL Basic tier and Administrator bootstrap procedure.
+
+The application was successfully deployed using GitHub
+Actions. An initial OIDC authentication failure was
+resolved through identity configuration. The application
+was restarted and previously stored Events and
+Registrations remained available.
+
