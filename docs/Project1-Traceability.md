@@ -88,4 +88,399 @@ Operational references:
 
 Status: PARTIAL.
 
+## Continuous Integration Verification
 
+Workflow: CEMS CI
+Runner: windows-2025
+SDK: .NET 10
+Database provider: SQL Server LocalDB
+Workflow file: .github/workflows/cems-ci.yml
+
+### Initial CI Execution
+
+- Workflow run: CEMS CI #1
+- Pull Request: #1
+- Branch: lesson-09
+- Duration: 8 minutes 19 seconds
+- Result: Passed
+- Workflow URL: https://github.com/413J4N9R0/CampusEvents/actions/runs/48485886539/job/148944525554
+- Build commit: 1cab27a615c7bec950b5f64edc85c44c5efcd184
+- Passed tests: 84
+- Failed tests: 0
+- Release ZIP SHA-256: 5BE8B2C74994A61050C666E592E071851FA620C2E3AAAA8E227982B22898DAC8
+
+### Failure Gate Verification
+
+- Temporary branch: ci-failure-test
+- Intentional assertion failure: Verified.
+- Release publication prevented: Verified.
+- Test evidence retained: Verified.
+- Temporary failing test removed: Verified.
+- Restored CI execution: Passed.
+
+### Branch Protection
+
+Status: Passed
+
+Production deployment remains pending Lesson 10.
+
+## Final-Seat Concurrency Regression
+
+Automated test:
+CompetingRequests_ForLastSeat_OnlyOnePersists
+
+Database provider: SQL Server
+Local environment: macOS / Docker
+CI environment: Windows / SQL Server LocalDB
+
+Expected outcome:
+- Only one competing registration succeeds.
+- The second request receives a controlled refusal.
+- Persisted registrations do not exceed Event capacity.
+
+Automated regression result: REPLACE_WITH_ACTUAL_RESULT.
+
+Separate controlled SQL Server lock-gate exercise:
+NOT EXECUTED.
+
+The automated regression covers selected concurrent
+registration outcomes but does not establish every
+possible transaction interleaving.
+
+## Cross-Workflow Concurrency Verification
+
+Implementation:
+- Services/EventWriteLock.cs
+- Services/RegistrationService.cs
+- Controllers/EventsController.cs
+- Controllers/AdminController.cs
+- Controllers/RegistrationsController.cs
+
+Concurrency mechanism:
+SQL Server UPDLOCK and HOLDLOCK within transactions.
+
+Required controlled scenarios:
+- Edit vs Publish
+- Edit vs Organizer Cancel
+- Edit vs Administrator Cancel
+- Edit vs Registration Cancel
+- Register vs Event Cancel
+
+Both operation orders require verification.
+
+Implementation status: IMPLEMENTED.
+Controlled interleaving tests: NOT EXECUTED.
+Overall verification status: PARTIAL.
+
+## Account Request Limit Verification
+
+Policy: account-post
+Permit limit: 5 requests
+Window: 1 minute
+Queue limit: 0
+Partition: Request path and remote IP address
+
+Protected endpoints:
+- Account/Login POST
+- Account/Register POST
+
+Identity lockoutOnFailure: false.
+
+Manual login throttling: Passed
+Window replenishment: Passed
+
+Automated HTTP integration tests: NOT EXECUTED.
+Rejected registration database verification: NOT EXECUTED.
+Independent IP partition verification: NOT EXECUTED.
+
+Overall verification status: PARTIAL.
+
+## HTTP Request Diagnostics Verification
+
+Control: OPS-HTTP-LOG
+
+Implementation: Program.cs
+Environment: Local Development
+Evidence sink: Application console
+
+Enabled logging fields:
+- RequestMethod
+- RequestPath
+- ResponseStatusCode
+- Duration
+
+Manual observations:
+- Normal GET: HTTP 200.
+- Rate-limited POST: HTTP 429.
+- Direct error endpoint: HTTP 500.
+
+Request and response bodies, headers, cookies,
+and query strings are excluded by configuration.
+
+Automated sensitive-data disclosure tests:
+NOT EXECUTED.
+
+Controlled non-Development exception test:
+NOT EXECUTED.
+
+Production logging access and retention:
+PENDING HOST APPROVAL.
+
+Overall verification status: PARTIAL.
+
+## Security Event Verification
+
+Implementation:
+- AdminUsersController.cs
+- AdminController.cs
+- EventsController.cs
+- AccountController.cs
+
+Structured security event fields:
+- Action
+- ActorId
+- TargetType
+- TargetId
+- Outcome
+- TraceId
+- OccurredAtUtc
+
+Foreign Organizer roster access:
+Manual verification PASSED.
+
+Unauthorized participant data disclosure:
+Not observed during the manual roster denial check.
+
+Organizer grant and removal logging:
+IMPLEMENTED.
+
+Administrator cancellation logging:
+IMPLEMENTED.
+
+Server-resolved actor identification:
+IMPLEMENTED.
+
+Automated sensitive-data disclosure assertions:
+NOT EXECUTED.
+
+Successful and rejected privileged-action
+log assertions: NOT EXECUTED.
+
+Controlled unexpected application fault:
+NOT EXECUTED.
+
+Production log access and retention:
+PENDING APPROVAL.
+
+Overall verification status: PARTIAL.
+
+## Dependency and Release Input Verification
+
+SDK: .NET 10.0.202
+Target framework: net10.0
+Environment: macOS
+
+Reviewed projects:
+- CampusEvents.csproj
+- tests/CampusEvents.Tests/CampusEvents.Tests.csproj
+
+Direct and transitive dependencies: REVIEWED.
+Vulnerability audit: REPLACE_WITH_ACTUAL_RESULT.
+Advisory IDs and severities: REPLACE_WITH_ACTUAL_RESULT.
+
+Release artifact: cems-release.zip
+Artifact source: GitHub Actions CEMS CI
+Build commit: REPLACE_WITH_CI_COMMIT.
+SHA-256: REPLACE_WITH_CI_SHA256.
+Workflow URL: REPLACE_WITH_WORKFLOW_URL.
+
+Production deployment: PENDING LESSON 10.
+
+## Local Hardening and Regression
+
+Environment: macOS / SQL Server Docker
+
+### Visitor
+- Public catalog eligibility: PASSED.
+- Search, Category filters and pagination: PASSED.
+- Invalid page numbers and empty results: PASSED.
+- Published and Cancelled Details: PASSED.
+
+### Participant
+- Login and Logout: PASSED.
+- Registration and duplicate prevention: PASSED.
+- Registration cancellation: PASSED.
+- Last-seat and capacity guard: PASSED.
+
+### Organizer
+- Create, Edit, Publish, Cancel and Delete: PASSED.
+- Foreign Event access denied: PASSED.
+- Registration roster and dual-role access: PASSED.
+
+### Administrator
+- Administrator route protection: PASSED.
+- Cross-owner Event cancellation: PASSED.
+- Organizer role grant and removal: PASSED.
+- Category uniqueness and deletion: PASSED.
+
+### Security and Hardening
+- Form validation and feedback: PASSED.
+- Account rate limiting: PASSED.
+- HTTP metadata logging: PASSED.
+- Generic invalid-login feedback: PASSED.
+- Dependency audit: PASSED.
+- Foreign roster denial logging: PASSED.
+
+Additional pending verification:
+- Controlled non-Development exception.
+- Isolated database outage.
+- Complete sensitive-data redaction assertions.
+- Direct negative POST and persisted-state checks not separately executed.
+- Production deployment and persistence.
+
+Overall verification status: PARTIAL.
+
+## Accessibility, Compatibility and Performance
+
+Environment: macOS / Local Development
+
+- Keyboard navigation funciona.: PASSED.
+- Visible focus en los controles.: PASSED.
+- Formularios y paginación accesibles.: PASSED.
+- Safari verificado.: PASSED.
+- Chrome verificado.: PASSED.
+- Laptop viewport verificado.: PASSED.
+- Mobile viewport verificado.: PASSED.
+- Contenido utilizable sin horizontal scrolling.: PASSED.
+
+Browser versions: RECORD ACTUAL VERSIONS.
+Tested viewport dimensions: RECORD ACTUAL DIMENSIONS.
+
+NFR-PER-001: NOT VERIFIED.
+Formal performance dataset and repeated timing measurements pending.
+
+Overall verification status: PARTIAL.
+
+## Deployment and Persistence Handoff
+
+### Local Environment
+- Operating System: macOS.
+- Framework: .NET 10.
+- Database: SQL Server 2022 (Docker).
+- Database name: CampusEventsDb.
+- Local persistence: VERIFIED FOR LESSON SLICE.
+
+### Release Artifact
+- Build configuration: Release.
+- Artifact format: ZIP.
+- CI workflow: CEMS CI.
+- Final patched release artifact: PENDING CI REBUILD.
+
+### Required Production Configuration
+- ASPNETCORE_ENVIRONMENT=Production.
+- Protected database connection string.
+- Approved SQL runtime and migration identities.
+- HTTPS configuration.
+- Persistent Data Protection keys.
+- Restricted diagnostic logging.
+
+### Deployment Verification
+- Live application URL: PENDING LESSON 10.
+- Production database schema: PENDING LESSON 10.
+- Deployed smoke tests: PENDING LESSON 10.
+- Production persistence: PENDING LESSON 10.
+
+AC-012 Status: PARTIAL.
+Production deployment has not been verified.
+
+## Production Security and Operational Readiness Review
+
+| Control | Status |
+| --- | --- |
+| HTTPS, cookie and proxy settings | PENDING - LESSON 10 |
+| Authentication ticket after restart | NOT EXECUTED |
+| Browser security response headers | PENDING - LESSON 10 |
+| HTTP request diagnostics | PARTIAL - Local verification |
+| SQL Server runtime privilege | PENDING - LESSON 10 |
+| Deployment migration authority | PENDING - LESSON 10 |
+| Isolated SQL outage handling | NOT EXECUTED |
+| Database backup and recovery | TABLETOP REVIEWED |
+| Privileged identity incident | PARTIAL - Playbook documented |
+| Vulnerability and sensitive-data review | PARTIAL |
+
+### Operational References
+
+- Operations-SOP.md
+- Recovery-and-Incident-Response.md
+- Project1-Traceability.md
+
+### Outstanding Decisions
+
+- Production hosting configuration.
+- Runtime and migration database identities.
+- Data Protection key storage.
+- Log access and retention policy.
+- Backup and recovery responsibilities.
+- Final patched release artifact.
+
+Physical database restore: NOT EXECUTED.
+
+Production readiness status: PARTIAL.
+Release decision: NO-GO pending Lesson 10 verification.
+
+## Production-Safe Unexpected-Error Boundary
+
+- Generic error view: IMPLEMENTED.
+- Direct /Home/Error HTTP 500: VERIFIED.
+- Generic error message: VERIFIED.
+- Recovery navigation: VERIFIED.
+- Production exception handler: IMPLEMENTED.
+- Controlled non-Development exception: NOT EXECUTED.
+- Isolated disposable database test: NOT EXECUTED.
+- Temporary fault injection: NOT EXECUTED.
+
+No temporary fault was introduced during this step.
+
+Verification status: PARTIAL.
+Controlled production-safe error verification remains pending.
+
+## Usability and Browser Compatibility Review
+
+- Navigation links según el rol del usuario.: VERIFIED.
+- Page headings y form labels.: VERIFIED.
+- Validation messages visibles.: VERIFIED.
+- Confirmation forms accesibles mediante teclado.: VERIFIED.
+- Destructive actions mediante POST, no GET.: VERIFIED.
+- Pagination conserva los filtros y page size.: VERIFIED.
+- Administration tables utilizables en pantallas pequeñas.: VERIFIED.
+
+NFR-COM-001: Refer to browser versions and results recorded in Section 19.9.
+NFR-COM-002: Refer to viewport dimensions and results recorded in Section 19.9.
+
+Evidence: Local browser verification.
+Formal accessibility certification: NOT EXECUTED.
+
+## Performance Contract Verification
+
+### NFR-PER-001
+
+- Target response time: approximately 2 seconds.
+- Dataset: up to 500 Events and 2,000 Registrations.
+- Approved performance environment: PENDING.
+- Browse measurements: NOT EXECUTED.
+- Details measurements: NOT EXECUTED.
+
+Status: PARTIAL.
+
+### NFR-PER-002
+
+- Database-side filtering: IMPLEMENTED.
+- Database-side pagination: IMPLEMENTED.
+- AsNoTracking queries: REVIEWED.
+- Stable ordering: REVIEWED.
+- Page sizes 10, 25 and 50: VERIFIED.
+- Query composition: REVIEWED.
+
+Status: PARTIAL.
+
+Formal performance measurements remain pending.
