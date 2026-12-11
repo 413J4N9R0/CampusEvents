@@ -631,3 +631,15 @@ resolved through identity configuration. The application
 was restarted and previously stored Events and
 Registrations remained available.
 
+## Production Identity Bootstrap
+
+- Production Administrator initialized using ASP.NET Core Identity.
+- Administrator and Organizer roles created successfully.
+- Existing user accounts preserved.
+- Organizer membership assigned through the application.
+- Categories and events created in Azure SQL.
+- Data persistence verified after App Service restart.
+- Course approval for the bootstrap procedure remains pending.
+- Isolated bootstrap testing was not performed.
+- Final hosted use-case verification will be recorded during the demo.
+
