@@ -121,3 +121,23 @@ Approved hosting, institutional policies, final regression
 evidence and deployment verification remain pending.
 
 Production deployment is deferred to Lesson 10.
+
+## Lesson 10 - Cloud Deployment
+
+- Subscription: Azure for Students.
+- Resource group: CEMS-RG.
+- App Service: cems-413j4n9r0.
+- Hosting plan: Windows F1.
+- Runtime: .NET 10.
+- Database: CampusEventsDb.
+- SQL tier: Basic.
+- Estimated SQL cost: $6.86/month.
+- Deployment: GitHub Actions using OIDC.
+- CI/CD: Successful.
+- Live functional testing: UC-001 through UC-008 passed.
+- Restart persistence: Verified.
+- SQL migrations: Applied manually.
+- Live application: Retain until grading is completed.
+
+Instructor approval of the paid SQL fallback remains
+unconfirmed.

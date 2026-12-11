@@ -129,3 +129,19 @@ Status: TABLETOP REVIEWED.
 Pending: Authorized isolated backup/restore rehearsal,
 approved RPO/RTO and production recovery verification.
 
+## Lesson 10 - Recovery Update
+
+The Azure application was successfully restarted.
+Existing Events and Registrations remained available.
+
+The recovery procedure consists of reviewing deployment
+logs, verifying database connectivity and redeploying
+a previously tested, schema-compatible Release artifact.
+
+A physical database restore was not executed.
+Redeploying the application does not reverse database
+migrations.
+
+Azure resources must remain available until grading
+is completed.
+
