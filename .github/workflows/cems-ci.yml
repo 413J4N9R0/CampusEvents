@@ -66,7 +66,7 @@ jobs:
       - name: Publish the checked Release revision
         run: dotnet publish .\CampusEvents.csproj -c Release --no-build -o .\publish
 
-      - name: Package Release artifact and record SHA-256
+            - name: Package Release artifact and record SHA-256
         shell: pwsh
         run: |
           Compress-Archive -Path .\publish\* -DestinationPath .\cems-release.zip -Force
@@ -74,6 +74,17 @@ jobs:
           "Build commit: $env:GITHUB_SHA" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           "Release ZIP SHA-256: $digest" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           Write-Host "Release ZIP SHA-256: $digest"
+          $digest | Set-Content .\cems-release.sha256
+
+      - name: Upload Release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cems-release-${{ github.sha }}
+          path: |
+            cems-release.zip
+            cems-release.sha256
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Upload Release artifact
         uses: actions/upload-artifact@v4
