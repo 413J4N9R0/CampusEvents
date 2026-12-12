@@ -85,7 +85,7 @@ Production settings must be configured in Azure before deployment. Database migr
 
 The deployed application can be accessed at:
 
-[WEBSITE URL](https://cems-413j4n9r0-asd0bxbte0grf0hy.chilecentral-01.azurewebsites.net/)
+[WEBSITE URL](https://cems-413j4n9r0-asd0bxbte0grf0hy.chilecentral-01.azurewebsites.net)
 
 Additional project documentation is available in the following files:
 
